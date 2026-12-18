@@ -1,5 +1,4 @@
 import { createClient } from '@supabase/supabase-js';
-import { createVerdentAuth } from '@verdent/auth-js';
 
 const envUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const envKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
@@ -19,14 +18,6 @@ export const supabase = createClient(
   },
 );
 
-export const auth = createVerdentAuth({
-  supabase,
-  ...(import.meta.env.VITE_VERDENT_OAUTH_INITIATE_URL
-    ? {
-        oauth: { authorizeUrl: import.meta.env.VITE_VERDENT_OAUTH_INITIATE_URL as string },
-      }
-    : {}),
-});
 
 if (import.meta.env.DEV) {
   (window as unknown as { __sb: typeof supabase }).__sb = supabase;

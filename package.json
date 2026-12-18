@@ -16,7 +16,6 @@
     "@capacitor/core": "^8.5.1",
     "@capacitor/ios": "^8.5.1",
     "@supabase/supabase-js": "^2.116.0",
-    "@verdent/auth-js": "^0.1.9",
     "@vitejs/plugin-react": "^4.3.4",
     "@whiskeysockets/baileys": "^7.0.0-rc14",
     "date-fns": "^4.4.0",
