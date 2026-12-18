@@ -4,7 +4,7 @@
   "webDir": "dist",
   "bundledWebRuntime": false,
   "server": {
-    "url": "https://agendezestetica.verdent.app",
+    "url": "https://agendalogo-web.onrender.com",
     "androidScheme": "https",
     "iosScheme": "https"
   },
