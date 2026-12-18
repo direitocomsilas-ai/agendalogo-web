@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { CalendarDays, Loader2, Lock } from 'lucide-react';
 import { useApp } from '../ctx/AppContext';
-import { auth, supabase } from '../lib/supabase';
+import { supabase } from '../lib/supabase';
 import { appleSignIn, isAppleAvailable } from '../lib/appleAuth';
 import { Button, Card, Input, cx } from '../components/ui';
 
@@ -64,10 +64,9 @@ export default function LoginSimples() {
       return;
     }
     setAgreeErr(false);
-    auth.openSignInModal({
-      appName: 'Agenda Logo',
-      primaryColor: '#059669',
-      initialView: 'signIn',
+    void supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin },
     });
   };
 

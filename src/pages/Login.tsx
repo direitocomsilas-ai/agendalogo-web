@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { CalendarDays, Sparkles, CheckCircle2, X, Loader2, Smartphone } from 'lucide-react';
 import { useApp } from '../ctx/AppContext';
-import { auth, supabase } from '../lib/supabase';
+import { supabase } from '../lib/supabase';
 import { Button, Card, Input, cx } from '../components/ui';
 
 const FEATURES = [
@@ -66,13 +66,7 @@ export default function Login() {
   // (profissionais se cadastram e assinam pelo site). O app fica só com login.
   if (isNativeApp) return <Navigate to="/entrar" replace />;
 
-  const openSignIn = () => {
-    auth.openSignInModal({
-      appName: 'Agenda Logo',
-      primaryColor: '#059669',
-      initialView: 'signIn',
-    });
-  };
+  const openSignIn = () => nav('/entrar');
 
   // O aceite dos termos é exigido para qualquer entrada (login ou cadastro)
   const requireAgree = (action: () => void) => {
